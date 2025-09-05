@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/7e92c034-7728-48ae-9225-21a83ba09a2d/resourceGroups/rg_dev_webapp/providers/Microsoft.Web/sites/iSoftScience",
+    "appService.deploySubpath": "bin/Publish"
+}

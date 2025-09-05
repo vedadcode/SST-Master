@@ -1,0 +1,236 @@
+﻿@page
+@model IndexModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Home page";
+}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no">
+
+  <!-- Bootstrap CSS -->
+
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/owl.carousel.min.css" />
+  <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+  <link rel="stylesheet" href="css/all.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animate.min.css" />
+  <link href="css/vov.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Josefin+Sans:300,400,600,700&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="img/fevicon.png" />
+  <!--[if IE 9]>
+    <link href="css/bootstrap-ie9.min.css" rel="stylesheet">
+    <![endif]-->
+  <!--[if lte IE 8]>
+    <link href="css/bootstrap-ie8.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/g/html5shiv@3.7.3"></script>
+    <![endif]-->
+
+
+
+  <title>isoftscience.com</title>
+  <script src="js/jquery.min.js"></script>
+  <script src="js/modernizr.js"></script>
+  <script>
+    //paste this code under head tag or in a seperate js file.
+    // Wait for window load
+    $(window).load(function () {
+      // Animate loader off screen
+      $(".loader").fadeOut("slow");;
+    });
+  </script>
+
+  <style>
+ /* #myElement7{
+    width: 600px;
+  }*/
+    .no-js #loader {
+      display: none;
+    }
+
+    .js #loader {
+      display: block;
+      position: absolute;
+      left: 100px;
+      top: 0;
+    }
+  </style>
+</head>
+
+<body id="home">
+  <div class="loader"></div>
+  <header id="header">
+    <div class="header-container clearfix"> <a asp-area="" asp-page="/Index" class="logo"> <img src="img/logo_White.svg"
+          alt="logo" /> </a>
+      <nav class="nav">
+        <button class="toggle-menu"> <span></span> </button>
+      </nav>
+    </div>
+  </header>
+  <div id="menu" class="">
+    <nav class="main-nav">
+      <ul>
+                <li> <a asp-area="" asp-page="/AboutUs"> About Us</a> </li>
+                <li> <a asp-area="" asp-page="/Solutions"> Solutions </a> </li>
+                <li> <a asp-area="" asp-page="/Login"> Login </a> </li>
+                <li> <a asp-area="" asp-page="/ContactUs"> Contact </a> </li>
+      </ul>
+
+      <!--Social-->
+      <div class="social-icns clearfix"> 
+		  <!-- <a href="#" class="fb" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" target="_blank" class="insta"><i class="fab fa-instagram"></i></a>
+			<a href="#" target="_blank" class="insta"><i class="fab fa-linkedin"></i></a> -->
+		</div>
+    </nav>
+  </div>  <div class="row fullheight homepage-imgs">
+    <div class="col-md-8 nopadding vov slide-in-left">
+      <div class="carousel-container">
+        <div class="owl-carousel owl-theme">
+          <div class="item"> <a asp-area="" asp-page="/AboutUs" class="hover">
+              <div class="main-img"> <img src="img/home-assets/web/home_banner_1.jpeg" alt="home"
+                  class="coverimg fullheight" /> </div>
+              <div class="img-txt">
+			   <h1 class="basecolor">Versatile Tech</h1>
+                <h2>
+                  <span id="myElement"></span> </h2>
+              </div>
+            </a> </div>
+          <div class="item"> <a href="#" class="hover">
+              <div class="main-img"> <img src="img/home-assets/web/home_banner_2.jpg" alt="home"
+                  class="coverimg fullheight" /> </div>
+              <div class="img-txt">
+			   <h1 class="basecolor">Cognitive Computing</h1>
+                <h2>
+                  
+                  <span id="myElement2"></span> </h2>
+              </div>
+            </a> </div>
+          <div class="item"> <a href="#" class="hover">
+              <div class="main-img"> <img src="img/home-assets/web/home_banner_3.jpg" alt="home"
+                  class="coverimg fullheight" /> </div>
+              <div class="img-txt">
+                <h1 class="basecolor">Kaleidoscope</h1>
+                <h2> <span id="myElement3"></span> </h2>
+              </div>
+            </a> </div>
+          <div class="item"> <a href="#" class="hover">
+              <div class="main-img"> <img src="img/home-assets/web/home_banner_4.jpg"
+                  alt="home" class="coverimg fullheight" /> </div>
+              <div class="img-txt">
+                <h1 >API Tailored</h1>
+                <h2><span id="myElement4"></span></h2>
+              </div>
+            </a> </div>
+          <div class="item"> <a href="#" class="hover">
+              <div class="main-img"> <img src="img/home-assets/web/home_banner_5.jpg"
+                  alt="home" class="coverimg fullheight" /> </div>
+              <div class="img-txt">
+                <h1 >Cutting Edge Technology</h1>
+                <h2> <span id="myElement5"></span> </h2>
+              </div>
+            </a> </div>
+          <div class="item"> <a href="#" class="hover">
+              <div class="main-img"> <img src="img/home-assets/web/home_banner_6.jpg"
+                  alt="home" class="coverimg fullheight" /> </div>
+              <div class="img-txt">
+                <h1 class="basecolor">Master Collections</h1>
+                <h2> <span id="myElement6"></span> </h2>
+              </div>
+            </a> </div>
+          <div class="item"> <a href="#" class="hover">
+              <div class="main-img"> <img src="img/home-assets/web/home_banner_7.jpg" alt="home"
+                  class="coverimg fullheight" /> </div>
+              <div class="img-txt">
+                <h1 class="basecolor">Customized Solutions</h1>
+                <h2> <span id="myElement7"></span> </h2>
+              </div>
+            </a> </div>
+          <div class="item"> <a href="#" class="hover">
+              <div class="main-img"> <img src="img/home-assets/web/home_banner_8.jpg" alt="home"
+                  class="coverimg fullheight" /> </div>
+              <div class="img-txt">
+                <h1 >Extra-mile in Service</h1>
+                <h2> <span id="myElement8"> </span> </h2>
+              </div>
+            </a> </div>
+          <div class="item"> <a href="#" class="hover">
+              <div class="main-img"> <img src="img/home-assets/web/home_banner_9.jpg" alt="home"
+                  class="coverimg fullheight" /> </div>
+              <div class="img-txt ">
+                <h1 class="basecolor">Collections Technology</h1>
+                <h2> <span id="myElement9"> </span> </h2>
+              </div>
+            </a> </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 nopadding homepage-rht img-overflow homepage-rht-sec">
+      <div class="row halfheight">
+        <div class="col-sm-12 vov slide-in-down"> <a asp-area="" asp-page="/Solutions" class="hover zoom-out">
+            <figure> <img src="img/home-assets/service_home.jpeg" alt="home" class="coverimg halfheight home-service-img" /> </figure>
+            <img src="img/arrow.svg" alt="arrow" class="arrow vov slide-in-left faster" />
+            <h2 class="cmn-img-heading">Solutions - E-Mandate</h2>
+          </a> </div>
+      </div>
+      <div class="row halfheight">
+        <div class="col-sm-12 fullheight vov slide-in-down">
+          <div class="row quarterheight">
+            <div class="col-sm-12 img-overflow"> <a asp-area="" asp-page="/Login" class="hover zoom-out">
+                <figure> <img src="img/home-assets/login.jpeg" alt="home" class="coverimg quarterheight" />
+                </figure>
+                <img src="img/arrow.svg" alt="arrow" class="arrow vov slide-in-left faster" />
+                <h2 class="cmn-img-heading">Login</h2>
+              </a> </div>
+          </div>
+          <div class="row quarterheight vov slide-in-down">
+            <div class="col-sm-12 img-overflow"> <a asp-area="" asp-page="/ContactUs" class="hover zoom-out">
+                <figure> <img src="img/home-assets/contact_home.jpg" alt="home" class="coverimg quarterheight" />
+                </figure>
+                <img src="img/arrow.svg" alt="arrow" class="arrow vov slide-in-left faster" />
+                <h2 class="cmn-img-heading">Contact</h2>
+                <!--<div class="copyright" style="left: 250px">
+    <p> <a asp-area="" asp-page="/Terms" style="color:#fff">Terms </a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a asp-area="" asp-page="/Privacy" style="color:#fff">Privacy Policy </a></p>
+  </div>-->
+
+              </a> </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Copyright-->
+    <div class="copyright blacktext">
+    <p>&copy; Copyright 2024  SoftScience Tech LLP - All rights reserved
+</br>
+<a asp-area="" asp-page="/Terms"  class="term blacktext" >Terms &nbsp;&nbsp;&nbsp;</a>
+
+<a asp-area="" asp-page="/Privacy"  class="term blacktext" >Privacy Policy </a>
+    </p>
+  </div>
+  
+  <!-- Optional JavaScript -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+  <!-- <script src="js/jquery-3.3.1.slim.min.js"></script> -->
+  <script src="js/jquery-3.1.0.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/owl.carousel.min.js"></script>
+  <!-- <script src="js/typed.js"></script> -->
+  <script src="js/typeit.min.js"></script>
+  <script src="js/homecustom.js"></script>
+  <!--[if IE 9]>
+    <script src="js/bootstrap-ie9.min.js"></script>
+    <![endif]-->
+  <!--[if lte IE 8]>
+    <script src="js/jquery-1.12.4.min.js"></script>
+    <script src="js/bootstrap-ie8.min.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <![endif]-->
+</body>
+</html>

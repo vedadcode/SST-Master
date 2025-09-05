@@ -1,0 +1,20 @@
+﻿@{
+    var routeUrl = ViewContext.RouteData.Values["Page"].ToString();
+    //you can put pages' name into pages
+    var staticPages = new List<string> { "Index", "AboutUs", "contactus", "Login", "Solutions", "Terms", "TNC", "Privacy", "Thankyou" };
+    var MandatePages = new List<string> {"Mandate","MandateRedirect","BankReMandateStatus"};
+    //if routeUrl contains any of pages,the page will use _NewLayout as Layout page,the other pages will use _Layout Layout page
+    if (staticPages.Any(routeUrl.Contains))
+    {
+        Layout = "_StaticLayout";
+    }
+    else if(MandatePages.Any(routeUrl.Contains))
+    {
+        Layout = "_MandateLayout";
+    }
+    else
+    {
+        Layout = "_Layout";
+    }
+
+}

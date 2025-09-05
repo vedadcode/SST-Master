@@ -1,0 +1,51 @@
+@page
+@model iSoftScienceTech.Pages.Mandate.MandateRedirectModel
+@{
+    //Layout = null;
+    ViewData["Title"] = "MandateRedirect";
+    //ViewData["MenuStyle"] = "blue";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Redirecting...</title>
+</head>
+<body onload="document.PostForm.submit()">
+    <form id="PostForm" name="PostForm" method="POST" action="https://emandateut.hdfcbank.com/Emandate.aspx">
+        <input type="hidden" ID="UtilCode" name="UtilCode" value="@Model.EncryptedUtilCode" /> 
+        <input type="hidden" ID="Short_Code" name="Short_Code" value="@Model.EncryptedShortCode" /> 
+        <input type="hidden" ID="Merchant_Category_Code" name="Merchant_Category_Code" value="@Model.MerchantCategoryCode" /> 
+        <input type="hidden" ID="CheckSum" name="CheckSum" value="@Model.EncryptedChecksum" /> 
+        <input type="hidden" ID="MsgId" name="MsgId" value="@Model.MsgId" /> 
+
+        <input type="hidden" ID="Customer_Name" name="Customer_Name" value="@Model.EncryptedCustomerName" /> 
+        <input type="hidden" ID="Customer_TelphoneNo" name="Customer_TelphoneNo" value="@Model.EncryptedCustomerTelephoneNo" /> 
+        <input type="hidden" ID="Customer_EmailId" name="Customer_EmailId" value="@Model.EncryptedCustomerEmailId" /> 
+        <input type="hidden" ID="Customer_Mobile" name="Customer_Mobile" value="@Model.EncryptedCustomerMobile" /> 
+        <input type="hidden" ID="Customer_AccountNo" name="Customer_AccountNo" value="@Model.EncryptedCustomerAccountNo" /> 
+        <input type="hidden" ID="Customer_StartDate" name="Customer_StartDate" value="@Model.CustomerStartDate" /> 
+        <input type="hidden" ID="Customer_ExpiryDate" name="Customer_ExpiryDate" value="@Model.CustomerExpiryDate" /> 
+        <input type="hidden" ID="Customer_DebitAmount" name="Customer_DebitAmount" value="@Model.CustomerDebitAmount" /> 
+        <input type="hidden" ID="Customer_MaxAmount" name="Customer_MaxAmount" value="@Model.CustomerMaxAmount" /> 
+        <input type="hidden" ID="Customer_DebitFrequency" name="Customer_DebitFrequency" value="@Model.CustomerDebitFrequency" /> 
+        <input type="hidden" ID="Customer_SequenceType" name="Customer_SequenceType" value="@Model.CustomerSequenceType" /> 
+        <input type="hidden" ID="Customer_InstructedMemberId" name="Customer_InstructedMemberId" value="@Model.CustomerIFSC" /> 
+        <input type="hidden" ID="Customer_Reference1" name="Customer_Reference1" value="@Model.EncryptedCustomerRef1" /> 
+        <input type="hidden" ID="Customer_Reference2" name="Customer_Reference2" value="@Model.EncryptedCustomerRef2" /> 
+
+        <input type="hidden" ID="Channel" name="Channel" value="@Model.Channel" /> 
+        <input type="hidden" ID="Filler1" name="Filler1" value="@Model.Filler1" /> 
+        <input type="hidden" ID="Filler2" name="Filler2" value="@Model.Filler2" /> 
+        <input type="hidden" ID="Filler3" name="Filler3" value="@Model.Filler3" /> 
+        <input type="hidden" ID="Filler4" name="Filler4" value="@Model.Filler4" /> 
+        <input type="hidden" ID="Filler5" name="Filler5" value="@Model.Filler5" /> 
+        <input type="hidden" ID="Filler6" name="Filler6" value="@Model.Filler6" /> 
+        <input type="hidden" ID="Filler7" name="Filler7" value="@Model.Filler7" /> 
+        <input type="hidden" ID="Filler8" name="Filler8" value="@Model.Filler8" /> 
+        <input type="hidden" ID="Filler9" name="Filler9" value="@Model.Filler9" /> 
+        <input type="hidden" ID="Filler10" name="Filler10" value="@Model.Filler10" /> 
+    </form>
+</body>
+</html>

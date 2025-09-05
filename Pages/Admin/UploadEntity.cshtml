@@ -1,0 +1,15 @@
+@page
+@model iSoftScienceTech.Pages.Admin.UploadEntityModel
+@{
+    ViewData["Title"] = "Upload Entity Data";
+}
+
+<form method="post" enctype="multipart/form-data">
+    <input type="file" name="UploadedExcelFile" />
+    <button type="submit">Upload</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.ActionResultMessage))
+{
+    <div>@Model.ActionResultMessage</div>
+}

@@ -1,0 +1,51 @@
+﻿@page
+@model iSoftScienceTech.Pages.TNCModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h4 class="vov slide-in-left">Let’s get started!</h4>
+
+                <div class="container">
+  <form action="#" id="Login">
+    <label for="fname">User Identity:</label>
+    <input type="text" id="fname" name="firstname" placeholder="Enter your Identity">
+
+    <label for="email">Key:</label>
+    <input type="text" id="email" name="email" placeholder="Enter your Key">
+
+
+    <input type="submit" value="Let me in" script="alert('Invalid Credentials')">
+  </form>
+  
+</div>
+</br>
+
+            <p>In case of any issues, Kindly contact us at
+connect@isoftscience.com</p>
+    
+
+
+                   
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 nopadding hide-overlay vov slide-in-right">
+          <div class="row fullheight">
+              <div class="col-sm-12 nopadding">
+                <div class="hover">
+                      <figure>            
+                          <img src="img/home-assets/login_page.jpg" alt="wd-logo" class="coverimg fullheight" />
+                      </figure>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <script>
+    document.getElementById('Login').addEventListener('submit', function (event) {
+        event.preventDefault(); // Prevent the default form submission
+        alert('Incorrect Credentials!'); // Show the alert
+        // Additional logic (e.g., sending data to the server)
+    });
+</script>

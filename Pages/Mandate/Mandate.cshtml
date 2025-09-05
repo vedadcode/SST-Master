@@ -1,0 +1,345 @@
+@page
+@model iSoftScienceTech.Pages.Mandate.MandateModel
+@{
+    ViewData["Title"] = "Mandate Details";
+    ViewData["MenuStyle"] = "blue";
+}
+<h2>
+    <center><b>Mandate Creation</b></center>
+</h2>
+@Html.AntiForgeryToken()
+<p class="vov fade-in slowest">I hereby authorise SoftScience Tech LLP to debit my Bank account, as per the below
+    mentioned e-Mandate and bank account details.</p>
+<p class="vov fade-in slowest">I understand that the bank where I am authorising the debit may levy mandate processing
+    charges as mentioned in the bank's latest schedule of charges.</p>
+<form>
+    <!--<form id="PhoneSearch" method="post"> -->
+    <div class="row">
+        <div class="input-group col-sm-4"></div>
+        <div class="input-group col-sm-4">
+            <input type="text" class="form-control" id="mobileNumber" placeholder="Enter Mobile Number" maxlength="10">
+            <div class="input-group-append">
+                <button class="btn btn-primary" type="button" style="height: 40px;margin-top: 5px; background: #010c80"
+                    id="searchButton">search</button>
+                <!--<input type="submit" asp-page-handler="OnPostSearch" value="Phone Search" />-->
+            </div>
+        </div>
+        <div class="input-group col-sm-4"></div>
+    </div>
+    <br />
+    <span id="MandateRequestResult"></span>
+    <br />
+
+    <div>
+        <div id="divAdmDropDown" class="hideContent" style="display:none;">
+            <h2 class="blacktext"> Mandate Details</h2>
+            <div class="row">
+                <div class="form-group col-sm-4"></br>
+                    <div><b>Adm No</b></div>
+                    <select id="admissionNumberDropdown" class="form-control">
+                        <option>Select</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="divSpanUserDetails" class="hideContent" style="display:none;">
+            <table class="table table-borderless">
+                <tbody>
+                    <tr>
+                        <td style="width:33%;padding-left: 0px"><b>Institution Name</b>
+                            </br><span id="institutionName"></span>
+                        </td>
+                        <td style="width:34%"><b>Student Name</b>
+                            </br><span id="studentName"></span>
+                        </td>
+                        <td><b>Parent / Customer Name</b>
+                            </br><span id="customerName"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:25%;padding-left: 0px"><b>Class</b>
+                            </br><span id="class"></span>
+                        </td>
+                        <td style="width:15%"><b>Debit Amount</b>
+                            </br><span id="debitAmount"></span>
+                        </td>
+                        <td><b>Purpose</b>
+                            </br><span id="purpose"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:25%;padding-left: 0px"><b>Sub Type</b>
+                            </br><span id="subType" value="RCUR">Recurring</span>
+                        </td>
+                        <td style="width:15%"><b>Mandate Type</b>
+                            </br>
+                            <div>
+                                <select style="width:50%" id="ddlMandateType" class="form-control" disabled="true">
+                                    <option value="ADHO">As and when presented</option>
+                                    <option value="INDA">Intra-day</option>
+                                    <option value="DAIL">Daily</option>
+                                    <option value="WEEK">Weekly</option>
+                                    <option value="MNTH">Monthly</option>
+                                    <option value="BIMN">Bi-Monthly</option>
+                                    <option value="QURT">Quarterly</option>
+                                    <option value="MIAN">Half yearly</option>
+                                    <option value="YEAR">Yearly</option>
+                                </select>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:25%;padding-left: 0px"><b>Start Date</b>
+                            <input style="width:50%" type="text" class="form-control" name="name-influencer"
+                                id="startDate" placeholder="Start Date">
+                        </td>
+                        <td style="width:15%"><b>End Date</b>
+                            <input style="width:50%" type="text" class="form-control" name="name-influencer"
+                                id="endDate" placeholder="End Date">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="divSpanCustomerDetails" class="hideContent" style="display:none;">
+            <h2 class="blacktext"> Customer Details</h2>
+            <table class="table table-borderless">
+                <tbody>
+                    <tr>
+                        <td style="width:33%;padding-left: 0px"><b>Bank Name</b>
+                            </br>
+                            <div>
+                                <select style="width:50%" id="ddlBankName" class="form-control">
+                                    <option>Select</option>
+                                </select>
+                            </div>
+                        </td>
+                        <td style="width:34%"><b>Account No</b>
+                            </br><input style="width:50%" type="text" class="form-control" id="txtAccountNo"
+                                maxlength="255">
+                        </td>
+                        <td style="width:34%"><b>Account Holder Name</b>
+                            </br><input style="width:50%" type="text" class="form-control" id="txtAccountHolderName"
+                                maxlength="255">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:33%;padding-left: 0px"><b>Account Type</b>
+                            </br>
+                            <div>
+                                <select style="width:50%" id="ddlAccountType" class="form-control">
+                                    <option value="Savings">SAVINGS</option>
+                                    <option value="Current">CURRENT</option>
+                                </select>
+                            </div>
+                        </td>
+                        <td style="width:34%"><b>IFSC Code</b>
+                            </br><input style="width:50%" type="text" class="form-control" id="txtIFSCCode"
+                                maxlength="50">
+                        </td>
+                        <td style="width:34%"><b>Verification Mode</b>
+                            </br>
+                            <div>
+                                <input style="width:50%" type="text" class="form-control" id="txtVerficationMode"
+                                    value="Net" maxlength="20" disabled="true">
+                                </select>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="width:100%;padding-left: 0px">
+                <b>Declaration</b>
+                </br>
+                <input type="checkbox" id="chkboxDeclaration" required>
+                <span> I agree to the terms and conditions. This declaration has been carefully read,
+                    understood and prepared by me. I undertand that I am authorised to cancel / amend this
+                    mandate by communicating the cancellation / amendment request to my Bank and can also
+                    reach out to SoftScience Tech LLP.</span>
+
+            </div>
+        </div>
+    </div>
+    <div id="divSpanSubmitMandate" class="hideContent" style="display:none;">
+        <button class="btn btn-primary" type="button" style="height: 40px;margin-top: 5px; background: #010c80"
+            id="mandateSubmitButton">Submit</button>
+    </div>
+
+</form>
+<script src="https://code.jquery.com/jquery-3.4.0.js"></script>
+<script>
+    $(function () {
+        $("#startDate").datepicker({ dateFormat: 'yy-mm-dd', });
+        $("#startDate").datepicker('setDate', 'today');
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#searchButton').click(function () {
+            var mobileNumber = $('#mobileNumber').val();
+            console.log("Search button clicked with mobile number: " + mobileNumber); // Debugging
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Page("Mandate", "Search")',
+                headers: {
+                    RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                dataType: 'json',
+                data: JSON.stringify(mobileNumber),
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    console.log("AJAX call successful. Data received: ", response); // Debugging
+                    var options = '<option value="">Select</option>';
+                    for (var i = 0; i < response.length; i++) {
+                        options += '<option value="' + response[i].userID + '">' + response[i].userID + '</option>';
+                    }
+
+                    $('#admissionNumberDropdown').html(options);
+                    $("#divAdmDropDown").show();
+                    $("#divSpanUserDetails").hide();
+                    $("#divSpanSubmitMandate").hide();
+                    $("#divSpanCustomerDetails").hide();
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX call failed for Mobile Search: ", status, error); // Debugging
+                }
+
+            });
+        });
+
+        $('#mandateSubmitButton').click(function () {
+
+            if (!$('#chkboxDeclaration').is(':checked')) {
+                alert('Please check the checkbox');
+                e.preventDefault();
+            }
+
+            var selectedUserId = $('#admissionNumberDropdown').val();
+            var startDate = $('#startDate').val();
+            var endDate = $('#endDate').val();
+            var bankName = $('#ddlBankName').val();
+            var accountNo = $('#txtAccountNo').val();
+            var accountType = $('#ddlAccountType').val();
+            var verficationMode = $('#txtVerficationMode').val();
+            var accountHolderName = $('#txtAccountHolderName').val();
+            var ifscCode = $('#txtIFSCCode').val();
+
+            var reqData = {
+                SelectedUserId: selectedUserId,
+                StartDate: startDate,
+                EndDate: endDate,
+                BankName: bankName,
+                AccountNo: accountNo,
+                AccountHolderName: accountHolderName,
+                IfscCode: ifscCode,
+                AccountType: accountType,
+                VerficationMode: verficationMode
+            };
+
+            console.log("Mandate Request Started for User ID: " + selectedUserId); // Debugging
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Page("Mandate", "MandateRequestInsert")',
+                headers: {
+                    RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                dataType: 'json',
+                data: JSON.stringify(reqData),
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    console.log("AJAX call successful. Mandate Request Submitted succesfully:- : ", response); // Debugging
+                    window.location.href = '/Mandate/MandateRedirect'; // Redirect on success 
+
+                    $(".hideContent").hide();
+                    $('#MandateRequestResult').html("<b>Mandate Request Submitted succesfully:-</b>  " + response);
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX call failed for Mandate Submit: ", status, error); // Debugging
+                }
+
+            });
+        });
+
+        $('#admissionNumberDropdown').change(function () {
+            var selectedUserId = $(this).val();
+            console.log("Dropdown changed. Selected User ID: " + selectedUserId); // Debugging
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Page("Mandate", "BankList")',
+                headers: {
+                    RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                dataType: 'json',
+                data: JSON.stringify(selectedUserId),
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    console.log("AJAX call successful. Bank List Data received: ", response); // Debugging                   
+
+                    var options = '<option value="">Select</option>';
+                    for (var i = 0; i < response.length; i++) {
+                        options += '<option value="' + response[i].bankid + '">' + response[i].bankname + '</option>';
+                    }
+
+                    $('#ddlBankName').html(options);
+
+                    $.ajax({
+                        type: 'POST',
+                        url: '@Url.Page("Mandate", "UserDetails")',
+                        headers: {
+                            RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                        },
+                        dataType: 'json',
+                        data: JSON.stringify(selectedUserId),
+                        contentType: 'application/json; charset=utf-8',
+                        success: function (response) {
+                            console.log("AJAX call successful. Data received: ", response); // Debugging
+                            $('#institutionName').html(response.institutionName);
+                            $('#studentName').html(response.sub_UserName);
+                            $('#customerName').html(response.customer_Name);
+                            $('#class').html(response.sub_UserId);
+                            $('#debitAmount').html(response.customer_DebitAmount);
+                            $('#purpose').html(response.purpose);
+                            $('#ddlMandateType').val(response.customer_DebitFrequency);
+                            $('#ddlBankName').val(response.bankName);
+                            $('#txtAccountNo').val(response.accountNo);
+                            $('#txtAccountHolderName').val(response.accountHolderName);
+                            $('#txtIFSCCode').val(response.ifscCode);
+                            $('#ddlAccountType').val(response.accountType);
+                            $('#txtVerficationMode').val(response.channel);
+
+                            $("#divSpanUserDetails").show();
+                            $("#divSpanSubmitMandate").show();
+                            $("#divSpanCustomerDetails").show();
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("AJAX call failed for User List Dropdown binding: ", status, error); // Debugging
+                        }
+                    });
+
+                    $("#divSpanUserDetails").hide();
+                    $("#divSpanSubmitMandate").hide();
+                    $("#divSpanCustomerDetails").hide();
+
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX call failed for Bank Name list binding: ", status, error); // Debugging
+                }
+            });
+
+            
+        });
+
+        // Prevent form submission on Enter key press in the mobile number field
+        $('#mobileNumber').on('keypress', function (e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                console.log("Enter key pressed in mobile number field."); // Debugging
+                $('#searchButton').click();
+            }
+        });
+    });
+</script>
